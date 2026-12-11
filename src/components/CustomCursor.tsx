@@ -76,13 +76,13 @@ export function CustomCursor() {
       <div
         ref={outerRef}
         aria-hidden="true"
-        className="fixed top-0 left-0 w-9 h-9 rounded-full border border-[#F97316]/65 pointer-events-none z-[100] transition-opacity duration-150 will-change-transform shadow-[0_0_18px_rgba(239,68,68,0.28)]"
+        className="fixed top-0 left-0 w-9 h-9 rounded-full border border-[#00E5FF]/65 pointer-events-none z-[100] transition-opacity duration-150 will-change-transform shadow-[0_0_18px_rgba(139,92,246,0.32)]"
         style={{ opacity: 0 }}
       />
       <div
         ref={innerRef}
         aria-hidden="true"
-        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-[#EF4444] pointer-events-none z-[100] will-change-transform shadow-[0_0_8px_rgba(239,68,68,0.9)]"
+        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-[#8B5CF6] pointer-events-none z-[100] will-change-transform shadow-[0_0_10px_rgba(0,229,255,0.9)]"
         style={{ opacity: 0 }}
       />
     </>

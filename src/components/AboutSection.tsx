@@ -19,7 +19,7 @@ export function AboutSection() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="mb-12"
         >
-          <p className="font-mono text-xs tracking-[0.22em] text-orange-400 uppercase mb-3">
+          <p className="font-mono text-xs tracking-[0.22em] text-[#00E5FF] uppercase mb-3">
             01. About Me
           </p>
           <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white text-balance">
@@ -51,22 +51,22 @@ export function AboutSection() {
 
             {/* Focus Pillars */}
             <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-white/10">
-              <div className="p-4 rounded-xl bg-[#0C0D12] border border-white/8">
-                <Cpu className="w-5 h-5 text-[#EF4444] mb-2.5" aria-hidden="true" />
+              <div className="p-4 rounded-xl bg-[#0C0D12] border border-white/8 hover:border-[#8B5CF6]/40 transition-colors">
+                <Cpu className="w-5 h-5 text-[#8B5CF6] mb-2.5" aria-hidden="true" />
                 <h3 className="font-display text-sm font-semibold text-white">AI & ML Focus</h3>
                 <p className="mt-1 text-xs text-zinc-400 leading-relaxed">
                   Applied OCR, NLP, and edge gesture recognition.
                 </p>
               </div>
-              <div className="p-4 rounded-xl bg-[#0C0D12] border border-white/8">
-                <Layers className="w-5 h-5 text-orange-400 mb-2.5" aria-hidden="true" />
+              <div className="p-4 rounded-xl bg-[#0C0D12] border border-white/8 hover:border-[#00E5FF]/40 transition-colors">
+                <Layers className="w-5 h-5 text-[#00E5FF] mb-2.5" aria-hidden="true" />
                 <h3 className="font-display text-sm font-semibold text-white">Full-Stack Craft</h3>
                 <p className="mt-1 text-xs text-zinc-400 leading-relaxed">
                   Structured data, relational stores, and responsive UI.
                 </p>
               </div>
-              <div className="p-4 rounded-xl bg-[#0C0D12] border border-white/8">
-                <Sparkles className="w-5 h-5 text-sky-400 mb-2.5" aria-hidden="true" />
+              <div className="p-4 rounded-xl bg-[#0C0D12] border border-white/8 hover:border-[#60A5FA]/40 transition-colors">
+                <Sparkles className="w-5 h-5 text-[#60A5FA] mb-2.5" aria-hidden="true" />
                 <h3 className="font-display text-sm font-semibold text-white">Real Impact</h3>
                 <p className="mt-1 text-xs text-zinc-400 leading-relaxed">
                   Accessible tools designed around everyday user needs.
@@ -87,7 +87,7 @@ export function AboutSection() {
             <div className="rounded-2xl bg-[#0C0D12] border border-white/10 p-6">
               <div className="flex items-center justify-between gap-4 pb-4 border-b border-white/8">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-xl overflow-hidden border border-[#EF4444]/50 shrink-0 bg-[#08090D]">
+                  <div className="w-11 h-11 rounded-xl overflow-hidden border border-[#8B5CF6]/55 shrink-0 bg-[#08090D]">
                     <img
                       src={PROFILE.portraitImage}
                       alt="Jeevan Gowda"
@@ -117,9 +117,9 @@ export function AboutSection() {
                       key={metric.id}
                       type="button"
                       onClick={() => setSelectedMetricId(metric.id)}
-                      className={`text-left p-4 rounded-xl border transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EF4444] ${
+                      className={`text-left p-4 rounded-xl border transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF] ${
                         active
-                          ? 'bg-gradient-to-br from-[#EF4444]/15 to-[#F97316]/10 border-[#EF4444]/50 shadow-[0_0_24px_rgba(239,68,68,0.16)]'
+                          ? 'bg-gradient-to-br from-[#8B5CF6]/18 to-[#00E5FF]/12 border-[#00E5FF]/55 shadow-[0_0_24px_rgba(0,229,255,0.16)]'
                           : 'bg-[#090A0F] border-white/8 hover:border-white/20'
                       }`}
                     >
@@ -137,7 +137,7 @@ export function AboutSection() {
               {/* Selected Metric Context Panel */}
               <div className="mt-5 p-4 rounded-xl bg-[#08090D] border border-white/8">
                 <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-xs font-medium text-orange-400">
+                  <span className="text-xs font-medium text-[#00E5FF]">
                     {activeMetric.label}
                   </span>
                   <span className="font-mono-tabular text-sm font-semibold text-white">

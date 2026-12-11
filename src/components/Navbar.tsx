@@ -9,9 +9,9 @@ interface NavbarProps {
 const NAV_LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
+  { id: 'universe', label: 'Universe' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -51,8 +51,8 @@ export function Navbar({ onOpenResume }: NavbarProps) {
       <div
         className={`max-w-6xl mx-auto rounded-xl border transition-all duration-200 pointer-events-auto ${
           scrolled
-            ? 'bg-[#090A0F]/92 border-white/12 shadow-[0_12px_32px_rgba(0,0,0,0.65)]'
-            : 'bg-[#090A0F]/76 border-white/8'
+            ? 'bg-[#090A0F]/94 border-[#8B5CF6]/25 shadow-[0_12px_36px_rgba(0,0,0,0.72),0_0_24px_rgba(139,92,246,0.1)]'
+            : 'bg-[#090A0F]/80 border-white/10'
         }`}
       >
         <div className="flex items-center justify-between gap-8 px-4 sm:px-6 py-3">
@@ -63,7 +63,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
               e.preventDefault();
               scrollTo('home');
             }}
-            className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EF4444]"
+            className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
           >
             {PROFILE.name}
           </a>
@@ -80,13 +80,13 @@ export function Navbar({ onOpenResume }: NavbarProps) {
                     e.preventDefault();
                     scrollTo(item.id);
                   }}
-                  className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EF4444] ${
+                  className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF] ${
                     isActive ? 'text-white' : 'text-zinc-400 hover:text-zinc-100'
                   }`}
                 >
                   {item.label}
                   <span
-                    className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#EF4444] to-[#F97316] transition-transform duration-200 origin-left ${
+                    className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#8B5CF6] via-[#00E5FF] to-[#60A5FA] shadow-[0_0_10px_rgba(0,229,255,0.65)] transition-transform duration-200 origin-left ${
                       isActive ? 'scale-x-100' : 'scale-x-0'
                     }`}
                   />
@@ -100,7 +100,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
             <button
               type="button"
               onClick={onOpenResume}
-              className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold tracking-wide text-white bg-gradient-to-r from-[#DC2626] to-[#F97316] hover:brightness-110 rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-semibold tracking-wide text-slate-950 bg-gradient-to-r from-[#8B5CF6] to-[#00E5FF] hover:brightness-110 rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Resume
             </button>
@@ -132,7 +132,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
                   }}
                   className={`px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#EF4444]/12 text-white border border-[#EF4444]/30'
+                      ? 'bg-[#8B5CF6]/16 text-white border border-[#00E5FF]/35'
                       : 'text-zinc-300 hover:bg-white/5 hover:text-white'
                   }`}
                 >
@@ -146,7 +146,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
                 setMobileOpen(false);
                 onOpenResume();
               }}
-              className="mt-2 w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-[#DC2626] to-[#F97316] text-white text-sm font-semibold text-center"
+              className="mt-2 w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-[#8B5CF6] to-[#00E5FF] text-slate-950 text-sm font-semibold text-center"
             >
               View & Download Resume
             </button>

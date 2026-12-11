@@ -11,9 +11,9 @@
   --bg-canvas: #050507;
   --bg-surface: #0c0d12;
   --bg-elevated: #12141c;
-  --accent-crimson: #ef4444;
-  --accent-ember: #f97316;
-  --accent-electric: #38bdf8;
+  --accent-violet: #8b5cf6;
+  --accent-cyan: #00e5ff;
+  --accent-ice: #60a5fa;
 }
 
 html {
@@ -62,7 +62,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ef4444;
+  background: #8b5cf6;
 }
 
 /* Technology ticker animation */
@@ -91,7 +91,7 @@ body {
   }
 }
 
-/* Animated gradient border shimmer for featured project cards */
+/* Animated gradient border shimmer for featured project presentations */
 @keyframes border-orbit {
   0% {
     transform: rotate(0deg);
@@ -112,10 +112,10 @@ body {
   inset: -120%;
   background: conic-gradient(
     from 0deg,
-    transparent 0deg 230deg,
-    rgba(239, 68, 68, 0.55) 275deg,
-    rgba(249, 115, 22, 0.65) 305deg,
-    rgba(56, 189, 248, 0.45) 335deg,
+    transparent 0deg 225deg,
+    rgba(139, 92, 246, 0.65) 268deg,
+    rgba(0, 229, 255, 0.7) 305deg,
+    rgba(96, 165, 250, 0.55) 338deg,
     transparent 360deg
   );
   opacity: 0;

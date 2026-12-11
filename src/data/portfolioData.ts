@@ -14,12 +14,13 @@ export interface ProjectItem {
   contributions?: string[];
   features: string[];
   githubUrl: string;
+  liveDemoUrl?: string;
   demoType: 'interactive-preview' | 'architecture';
 }
 
 export interface SkillItem {
   name: string;
-  category: 'Programming' | 'Web Development' | 'Database & Tools' | 'Additional Interests';
+  category: 'Programming' | 'Web' | 'Database & Tools' | 'Additional Interests';
   iconKey:
     | 'c'
     | 'python'
@@ -52,12 +53,22 @@ export interface CertificationItem {
   focus: string;
 }
 
+export interface UniverseTechItem {
+  id: string;
+  name: string;
+  category: string;
+  color: string;
+  summary: string;
+  relatedProjects: string[];
+}
+
 export const PROFILE = {
   name: 'Jeevan Gowda',
   initials: 'JG',
+  tagline: 'BUILDING IDEAS INTO INTELLIGENT EXPERIENCES.',
   portraitImage: '/assets/aistudio/image_76fec261.png',
   introTitle: 'FULL-STACK DEVELOPER | AI & ML ENTHUSIAST',
-  introSubtitle: 'Building intelligent solutions through technology and creativity.',
+  introSubtitle: 'Building ideas into intelligent experiences.',
   heroGreeting: "Hello, I'm",
   heroRoles: [
     'Computer Science Engineering Student',
@@ -76,7 +87,7 @@ export const PROFILE = {
     'PYTHON',
     'JAVA',
     'JAVASCRIPT',
-    'REACT',
+    'FLUTTER',
     'HTML',
     'CSS',
     'MYSQL',
@@ -91,6 +102,89 @@ export const PROFILE = {
     linkedin: 'https://www.linkedin.com/in/jeevan-gowda-7b41573a7/',
   },
 };
+
+export const UNIVERSE_TECHS: UniverseTechItem[] = [
+  {
+    id: 'python',
+    name: 'Python',
+    category: 'Programming & Data Science',
+    color: '#00E5FF',
+    summary: 'Core language for AI/ML workflows, IBM Data Science coursework, and DSA.',
+    relatedProjects: ['SafeDose AI'],
+  },
+  {
+    id: 'java',
+    name: 'Java',
+    category: 'Programming',
+    color: '#60A5FA',
+    summary: 'Object-oriented engineering, problem solving, and structured algorithms.',
+    relatedProjects: ['Coursework & Core Engineering'],
+  },
+  {
+    id: 'javascript',
+    name: 'JavaScript',
+    category: 'Programming & Web',
+    color: '#A78BFA',
+    summary: 'Interactive web interfaces, campus map logic, and dynamic client experiences.',
+    relatedProjects: ['REVA Verse', 'PKL Ticket Booking', 'Farmer Connect'],
+  },
+  {
+    id: 'html',
+    name: 'HTML',
+    category: 'Web',
+    color: '#60A5FA',
+    summary: 'Semantic markup and accessible document structure for modern web apps.',
+    relatedProjects: ['Farmer Connect', 'PKL Ticket Booking'],
+  },
+  {
+    id: 'css',
+    name: 'CSS',
+    category: 'Web',
+    color: '#00E5FF',
+    summary: 'Responsive layouts, dark-mode interfaces, and fluid motion styling.',
+    relatedProjects: ['Farmer Connect', 'PKL Ticket Booking'],
+  },
+  {
+    id: 'flutter',
+    name: 'Flutter',
+    category: 'Mobile & Cross-Platform',
+    color: '#38BDF8',
+    summary: 'Cross-platform mobile interface powering live gesture-to-speech translation.',
+    relatedProjects: ['Sign Speak'],
+  },
+  {
+    id: 'firebase',
+    name: 'Firebase',
+    category: 'Database & Tools',
+    color: '#8B5CF6',
+    summary: 'Cloud authentication and realtime backend sync for mobile applications.',
+    relatedProjects: ['Sign Speak'],
+  },
+  {
+    id: 'mysql',
+    name: 'MySQL',
+    category: 'Database & Tools',
+    color: '#60A5FA',
+    summary: 'Relational schema design and structured SQL querying.',
+    relatedProjects: ['Backend & Database Engineering'],
+  },
+  {
+    id: 'ai',
+    name: 'AI',
+    category: 'Additional Interests',
+    color: '#00E5FF',
+    summary: 'Assistive intelligence combining OCR, NLP, and voice accessibility.',
+    relatedProjects: ['SafeDose AI', 'Sign Speak'],
+  },
+  {
+    id: 'ml',
+    name: 'Machine Learning',
+    category: 'Additional Interests',
+    color: '#A78BFA',
+    summary: 'On-device gesture classification with TensorFlow Lite & MediaPipe.',
+    relatedProjects: ['Sign Speak', 'Data Analysis with Python'],
+  },
+];
 
 export const ABOUT_METRICS = [
   {
@@ -152,13 +246,13 @@ export const SKILLS: SkillItem[] = [
   },
   {
     name: 'HTML',
-    category: 'Web Development',
+    category: 'Web',
     iconKey: 'html',
     subtitle: 'Semantic accessible document structure',
   },
   {
     name: 'CSS',
-    category: 'Web Development',
+    category: 'Web',
     iconKey: 'css',
     subtitle: 'Responsive layouts & modern styling',
   },

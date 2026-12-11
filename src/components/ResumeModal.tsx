@@ -12,7 +12,7 @@ function generateResumeHtml(): string {
   const programming = SKILLS.filter((s) => s.category === 'Programming')
     .map((s) => s.name)
     .join(', ');
-  const web = SKILLS.filter((s) => s.category === 'Web Development')
+  const web = SKILLS.filter((s) => s.category === 'Web')
     .map((s) => s.name)
     .join(', ');
   const dbTools = SKILLS.filter((s) => s.category === 'Database & Tools')
@@ -31,7 +31,7 @@ function generateResumeHtml(): string {
   body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; color: #111827; max-width: 820px; margin: 40px auto; padding: 0 24px; line-height: 1.5; }
   h1 { font-size: 28px; margin: 0 0 4px; }
   .meta { color: #4b5563; font-size: 13px; margin-bottom: 20px; }
-  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid #d1d5db; padding-bottom: 4px; margin-top: 22px; color: #b91c1c; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid #d1d5db; padding-bottom: 4px; margin-top: 22px; color: #6d28d9; }
   .item { margin-bottom: 12px; }
   .item-title { font-weight: 700; font-size: 15px; }
   .sub { font-size: 13px; color: #4b5563; }
@@ -60,7 +60,7 @@ function generateResumeHtml(): string {
   <h2>Technical Skills</h2>
   <ul>
     <li><strong>Programming:</strong> ${programming}</li>
-    <li><strong>Web Development:</strong> ${web}</li>
+    <li><strong>Web:</strong> ${web}</li>
     <li><strong>Database & Tools:</strong> ${dbTools}</li>
     <li><strong>Additional Interests:</strong> ${interests}</li>
   </ul>
@@ -140,7 +140,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/82 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/84 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="resume-modal-title"
@@ -151,7 +151,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-3xl my-auto rounded-2xl bg-[#0C0D12] border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.85)] overflow-hidden max-h-[88vh] flex flex-col"
+        className="w-full max-w-3xl my-auto rounded-2xl bg-[#0C0D12] border border-[#8B5CF6]/35 shadow-[0_30px_90px_rgba(0,0,0,0.85)] overflow-hidden max-h-[88vh] flex flex-col"
       >
         <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-white/10 bg-[#090A0F]">
           <h3 id="resume-modal-title" className="font-display text-base font-semibold text-white">
@@ -161,7 +161,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             <button
               type="button"
               onClick={handleDownload}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gradient-to-r from-[#DC2626] to-[#F97316] text-white text-xs font-semibold hover:brightness-110 transition-all whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gradient-to-r from-[#8B5CF6] to-[#00E5FF] text-slate-950 text-xs font-semibold hover:brightness-110 transition-all whitespace-nowrap shrink-0"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Download Resume</span>
@@ -187,7 +187,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 
         <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm text-zinc-300">
           <div className="border-b border-white/10 pb-5 flex items-center gap-4">
-            <div className="w-16 h-16 rounded-xl overflow-hidden border border-[#EF4444]/50 shrink-0 bg-[#08090D]">
+            <div className="w-16 h-16 rounded-xl overflow-hidden border border-[#8B5CF6]/55 shrink-0 bg-[#08090D]">
               <img
                 src={PROFILE.portraitImage}
                 alt="Jeevan Gowda"
@@ -199,7 +199,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             </div>
             <div>
               <h4 className="font-display text-2xl font-bold text-white">{PROFILE.name}</h4>
-              <p className="mt-1 text-orange-400 text-xs font-medium">
+              <p className="mt-1 text-[#00E5FF] text-xs font-medium">
                 {PROFILE.heroRoles.join(' · ')}
               </p>
               <p className="mt-1.5 text-xs text-zinc-400">
@@ -209,14 +209,14 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           </div>
 
           <div>
-            <h5 className="font-mono text-xs uppercase tracking-wider text-orange-400 mb-2">
+            <h5 className="font-mono text-xs uppercase tracking-wider text-[#00E5FF] mb-2">
               Summary
             </h5>
             <p className="leading-relaxed">{PROFILE.aboutParagraphs.join(' ')}</p>
           </div>
 
           <div>
-            <h5 className="font-mono text-xs uppercase tracking-wider text-orange-400 mb-2">
+            <h5 className="font-mono text-xs uppercase tracking-wider text-[#00E5FF] mb-2">
               Education
             </h5>
             <div className="space-y-3">
@@ -236,7 +236,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           </div>
 
           <div>
-            <h5 className="font-mono text-xs uppercase tracking-wider text-orange-400 mb-2">
+            <h5 className="font-mono text-xs uppercase tracking-wider text-[#00E5FF] mb-2">
               Projects
             </h5>
             <ul className="space-y-2.5">
@@ -253,7 +253,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           </div>
 
           <div>
-            <h5 className="font-mono text-xs uppercase tracking-wider text-orange-400 mb-2">
+            <h5 className="font-mono text-xs uppercase tracking-wider text-[#00E5FF] mb-2">
               Certifications
             </h5>
             <ul className="space-y-1.5 text-zinc-200">

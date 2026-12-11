@@ -11,6 +11,8 @@ import {
   Send,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import { IndiaClock } from './IndiaClock';
+import { MagneticWrapper } from './MagneticButton';
 
 export function ContactSection() {
   const [name, setName] = useState('');
@@ -65,7 +67,7 @@ export function ContactSection() {
         className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[880px] h-[420px] opacity-45"
         style={{
           background:
-            'radial-gradient(ellipse at bottom, rgba(239, 68, 68, 0.2) 0%, rgba(249, 115, 22, 0.08) 42%, rgba(56, 189, 248, 0.05) 70%, transparent 80%)',
+            'radial-gradient(ellipse at bottom, rgba(139, 92, 246, 0.22) 0%, rgba(0, 229, 255, 0.1) 42%, rgba(96, 165, 250, 0.05) 70%, transparent 80%)',
         }}
       />
 
@@ -77,7 +79,7 @@ export function ContactSection() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="mb-12 max-w-3xl"
         >
-          <p className="font-mono text-xs tracking-[0.22em] text-orange-400 uppercase mb-3">
+          <p className="font-mono text-xs tracking-[0.22em] text-[#00E5FF] uppercase mb-3">
             06. Get in Touch
           </p>
           <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white text-balance">
@@ -99,17 +101,17 @@ export function ContactSection() {
           >
             <div className="space-y-4">
               {/* Email Card */}
-              <div className="rounded-2xl bg-[#0C0D12] border border-white/10 hover:border-[#EF4444]/45 p-5 transition-colors">
+              <div className="rounded-2xl bg-[#0C0D12] border border-white/10 hover:border-[#8B5CF6]/55 p-5 transition-colors">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-10 h-10 rounded-lg bg-[#08090D] border border-white/10 flex items-center justify-center shrink-0">
-                      <Mail className="w-4 h-4 text-[#EF4444]" aria-hidden="true" />
+                      <Mail className="w-4 h-4 text-[#8B5CF6]" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
                       <p className="text-xs text-zinc-400">Email</p>
                       <a
                         href={`mailto:${PROFILE.contact.email}`}
-                        className="text-sm font-medium text-white hover:text-orange-300 transition-colors truncate block"
+                        className="text-sm font-medium text-white hover:text-[#00E5FF] transition-colors truncate block"
                       >
                         {PROFILE.contact.email}
                       </a>
@@ -131,17 +133,17 @@ export function ContactSection() {
               </div>
 
               {/* Phone Card */}
-              <div className="rounded-2xl bg-[#0C0D12] border border-white/10 hover:border-orange-400/45 p-5 transition-colors">
+              <div className="rounded-2xl bg-[#0C0D12] border border-white/10 hover:border-[#00E5FF]/55 p-5 transition-colors">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-10 h-10 rounded-lg bg-[#08090D] border border-white/10 flex items-center justify-center shrink-0">
-                      <Phone className="w-4 h-4 text-orange-400" aria-hidden="true" />
+                      <Phone className="w-4 h-4 text-[#00E5FF]" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
                       <p className="text-xs text-zinc-400">Phone</p>
                       <a
                         href={PROFILE.contact.phoneHref}
-                        className="font-mono-tabular text-sm font-medium text-white hover:text-orange-300 transition-colors"
+                        className="font-mono-tabular text-sm font-medium text-white hover:text-[#00E5FF] transition-colors"
                       >
                         {PROFILE.contact.phone}
                       </a>
@@ -161,39 +163,42 @@ export function ContactSection() {
                   </button>
                 </div>
               </div>
+              <IndiaClock />
             </div>
 
             {/* Social Action Buttons */}
             <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 pt-2">
-              <a
-                href={`mailto:${PROFILE.contact.email}`}
-                className="group flex items-center justify-between px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#DC2626] to-[#F97316] text-white text-sm font-semibold hover:brightness-110 transition-all shadow-[0_10px_30px_rgba(239,68,68,0.25)]"
-              >
-                <span className="inline-flex items-center gap-2.5">
-                  <Mail className="w-4 h-4" aria-hidden="true" />
-                  <span>Send Email</span>
-                </span>
-                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
+              <MagneticWrapper className="w-full">
+                <a
+                  href={`mailto:${PROFILE.contact.email}`}
+                  className="group w-full flex items-center justify-between px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#00E5FF] text-slate-950 text-sm font-semibold hover:brightness-110 transition-all shadow-[0_10px_30px_rgba(0,229,255,0.22)]"
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    <Mail className="w-4 h-4" aria-hidden="true" />
+                    <span>Send Email</span>
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </MagneticWrapper>
 
               <a
                 href={PROFILE.contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between px-5 py-3.5 rounded-xl bg-[#0C0D12] border border-white/12 hover:border-sky-400/50 text-zinc-100 text-sm font-medium transition-colors"
+                className="group flex items-center justify-between px-5 py-3.5 rounded-xl bg-[#0C0D12] border border-white/12 hover:border-[#60A5FA]/55 text-zinc-100 text-sm font-medium transition-colors"
               >
                 <span className="inline-flex items-center gap-2.5">
-                  <Linkedin className="w-4 h-4 text-sky-400" aria-hidden="true" />
+                  <Linkedin className="w-4 h-4 text-[#60A5FA]" aria-hidden="true" />
                   <span>LinkedIn Profile</span>
                 </span>
-                <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-sky-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-[#60A5FA] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
 
               <a
                 href={PROFILE.contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between px-5 py-3.5 rounded-xl bg-[#0C0D12] border border-white/12 hover:border-white/35 text-zinc-100 text-sm font-medium transition-colors"
+                className="group flex items-center justify-between px-5 py-3.5 rounded-xl bg-[#0C0D12] border border-white/12 hover:border-[#8B5CF6]/55 text-zinc-100 text-sm font-medium transition-colors"
               >
                 <span className="inline-flex items-center gap-2.5">
                   <Github className="w-4 h-4 text-zinc-200" aria-hidden="true" />
@@ -227,7 +232,7 @@ export function ContactSection() {
                 <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
                   <a
                     href={buildMailtoHref()}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#DC2626] to-[#F97316] text-white text-sm font-semibold hover:brightness-110 transition-all"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#8B5CF6] to-[#00E5FF] text-slate-950 text-sm font-semibold hover:brightness-110 transition-all"
                   >
                     <Mail className="w-4 h-4" />
                     <span>Open in Email App</span>
@@ -263,7 +268,7 @@ export function ContactSection() {
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Alex Sharma"
                       required
-                      className="w-full px-4 py-3 rounded-xl bg-[#08090D] border border-white/10 focus:border-[#EF4444] focus:outline-none text-sm text-white placeholder:text-zinc-600 transition-colors"
+                      className="w-full px-4 py-3 rounded-xl bg-[#08090D] border border-white/10 focus:border-[#00E5FF] focus:outline-none text-sm text-white placeholder:text-zinc-600 transition-colors"
                     />
                   </div>
                   <div>
@@ -280,7 +285,7 @@ export function ContactSection() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="alex@example.com"
                       required
-                      className="w-full px-4 py-3 rounded-xl bg-[#08090D] border border-white/10 focus:border-[#EF4444] focus:outline-none text-sm text-white placeholder:text-zinc-600 transition-colors"
+                      className="w-full px-4 py-3 rounded-xl bg-[#08090D] border border-white/10 focus:border-[#00E5FF] focus:outline-none text-sm text-white placeholder:text-zinc-600 transition-colors"
                     />
                   </div>
                 </div>
@@ -299,7 +304,7 @@ export function ContactSection() {
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share your project idea, internship opportunity, or question..."
                     required
-                    className="w-full px-4 py-3 rounded-xl bg-[#08090D] border border-white/10 focus:border-[#EF4444] focus:outline-none text-sm text-white placeholder:text-zinc-600 transition-colors resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-[#08090D] border border-white/10 focus:border-[#00E5FF] focus:outline-none text-sm text-white placeholder:text-zinc-600 transition-colors resize-none"
                   />
                 </div>
 
@@ -310,13 +315,15 @@ export function ContactSection() {
                 )}
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                  <button
-                    type="submit"
-                    className="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-gradient-to-r from-[#DC2626] via-[#EF4444] to-[#F97316] text-white text-sm font-semibold hover:brightness-110 transition-all shadow-[0_0_28px_rgba(239,68,68,0.28)] whitespace-nowrap shrink-0"
-                  >
-                    <Send className="w-4 h-4" aria-hidden="true" />
-                    <span>Send Message</span>
-                  </button>
+                  <MagneticWrapper>
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-gradient-to-r from-[#8B5CF6] to-[#00E5FF] text-slate-950 text-sm font-semibold hover:brightness-110 transition-all shadow-[0_0_28px_rgba(0,229,255,0.24)] whitespace-nowrap shrink-0"
+                    >
+                      <Send className="w-4 h-4" aria-hidden="true" />
+                      <span>Send Message</span>
+                    </button>
+                  </MagneticWrapper>
                   <span className="text-xs text-zinc-500">
                     Direct email: {PROFILE.contact.email}
                   </span>

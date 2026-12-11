@@ -18,7 +18,7 @@ export function EducationSection() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="mb-12"
           >
-            <p className="font-mono text-xs tracking-[0.22em] text-orange-400 uppercase mb-3">
+            <p className="font-mono text-xs tracking-[0.22em] text-[#00E5FF] uppercase mb-3">
               04. Academic Journey
             </p>
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-white text-balance">
@@ -34,18 +34,18 @@ export function EducationSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-2xl bg-[#0C0D12] border border-white/10 hover:border-[#EF4444]/40 p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200"
+                className="rounded-2xl bg-[#0C0D12] border border-white/10 hover:border-[#8B5CF6]/55 p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
                     <div className="w-11 h-11 rounded-xl bg-[#08090D] border border-white/10 flex items-center justify-center shrink-0">
                       {idx === 0 ? (
-                        <GraduationCap className="w-5 h-5 text-[#EF4444]" aria-hidden="true" />
+                        <GraduationCap className="w-5 h-5 text-[#8B5CF6]" aria-hidden="true" />
                       ) : (
-                        <BookOpen className="w-5 h-5 text-sky-400" aria-hidden="true" />
+                        <BookOpen className="w-5 h-5 text-[#00E5FF]" aria-hidden="true" />
                       )}
                     </div>
-                    <span className="text-xs font-medium text-orange-400 text-right">
+                    <span className="text-xs font-medium text-[#00E5FF] text-right">
                       {item.period}
                     </span>
                   </div>
@@ -82,7 +82,7 @@ export function EducationSection() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="mb-10"
           >
-            <p className="font-mono text-xs tracking-[0.22em] text-orange-400 uppercase mb-3">
+            <p className="font-mono text-xs tracking-[0.22em] text-[#A78BFA] uppercase mb-3">
               05. Verified Credentials
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white text-balance">
@@ -99,14 +99,14 @@ export function EducationSection() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -4 }}
-                className="group rounded-2xl bg-[#0C0D12] border border-white/10 hover:border-orange-400/45 p-6 flex flex-col justify-between transition-colors duration-200 hover:shadow-[0_16px_40px_rgba(239,68,68,0.1)]"
+                className="group rounded-2xl bg-[#0C0D12] border border-white/10 hover:border-[#00E5FF]/50 p-6 flex flex-col justify-between transition-colors duration-200 hover:shadow-[0_16px_40px_rgba(0,229,255,0.1)]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-lg bg-[#08090D] border border-white/10 group-hover:border-[#EF4444]/40 flex items-center justify-center transition-colors">
-                      <Award className="w-5 h-5 text-orange-400" aria-hidden="true" />
+                    <div className="w-10 h-10 rounded-lg bg-[#08090D] border border-white/10 group-hover:border-[#00E5FF]/45 flex items-center justify-center transition-colors">
+                      <Award className="w-5 h-5 text-[#00E5FF]" aria-hidden="true" />
                     </div>
-                    <span className="font-mono text-xs font-semibold text-sky-400">
+                    <span className="font-mono text-xs font-semibold text-[#60A5FA]">
                       {cert.issuer}
                     </span>
                   </div>
