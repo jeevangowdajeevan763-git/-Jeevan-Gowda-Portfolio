@@ -196,7 +196,7 @@ export function TimelineSection() {
                 className="absolute -left-[22px] sm:-left-[34px] top-6 w-4 h-4 rounded-full bg-[#050507] border-2 border-[#00E5FF] shadow-[0_0_14px_rgba(0,229,255,0.65)]"
               />
 
-              <div className="rounded-2xl bg-[#0C0D12] border border-white/10 hover:border-[#8B5CF6]/55 p-5 sm:p-6 transition-colors duration-200">
+              <div className="rounded-2xl bg-gradient-to-br from-[#0A0E1B] to-[#070912] border border-white/10 hover:border-[#8B5CF6]/55 p-5 sm:p-6 transition-colors duration-200">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="inline-flex items-center gap-2 font-mono text-[#00E5FF] font-medium">
                     {entry.category === 'Education' ? (

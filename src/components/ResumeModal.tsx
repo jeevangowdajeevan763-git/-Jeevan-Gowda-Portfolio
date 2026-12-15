@@ -9,7 +9,7 @@ interface ResumeModalProps {
 }
 
 function generateResumeHtml(): string {
-  const programming = SKILLS.filter((s) => s.category === 'Programming')
+  const programming = SKILLS.filter((s) => s.category === 'Programming Languages')
     .map((s) => s.name)
     .join(', ');
   const web = SKILLS.filter((s) => s.category === 'Web')
@@ -59,7 +59,7 @@ function generateResumeHtml(): string {
 
   <h2>Technical Skills</h2>
   <ul>
-    <li><strong>Programming:</strong> ${programming}</li>
+    <li><strong>Programming Languages:</strong> ${programming}</li>
     <li><strong>Web:</strong> ${web}</li>
     <li><strong>Database & Tools:</strong> ${dbTools}</li>
     <li><strong>Additional Interests:</strong> ${interests}</li>

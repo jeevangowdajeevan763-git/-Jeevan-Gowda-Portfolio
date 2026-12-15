@@ -45,12 +45,12 @@ function createTechLabelTexture(label: string, accentHex: string): THREE.CanvasT
     ctx.roundRect(34, 46, 12, 68, 6);
     ctx.fill();
 
-    // Crisp typography
+    // Crisp typography centered in plate beside accent bar
     ctx.fillStyle = '#F8FAFC';
-    ctx.font = '700 44px "Outfit", "Plus Jakarta Sans", system-ui, sans-serif';
-    ctx.textAlign = 'left';
+    ctx.font = '700 42px "Outfit", "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(label, 68, 82);
+    ctx.fillText(label, 272, 82);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -154,12 +154,12 @@ export function DeveloperUniverse3D() {
       isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2)
     );
     renderer.setSize(container.clientWidth, Math.max(container.clientHeight, 1));
-    renderer.setClearColor(0x050507, 1);
+    renderer.setClearColor(0x04050a, 1);
     container.appendChild(canvas);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x050507);
-    scene.fog = new THREE.FogExp2(0x050507, 0.045);
+    scene.background = new THREE.Color(0x04050a);
+    scene.fog = new THREE.FogExp2(0x04050a, 0.045);
 
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const envTarget = pmremGenerator.fromScene(new RoomEnvironment(), 0.04);
@@ -670,7 +670,7 @@ export function DeveloperUniverse3D() {
         </motion.div>
 
         {/* 3D Viewport Container */}
-        <div className="relative rounded-2xl border border-white/12 bg-[#050507] overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
+        <div className="relative rounded-2xl border border-white/12 bg-[#04050A] overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
           {/* WebGL Canvas Mount */}
           <div
             ref={mountRef}

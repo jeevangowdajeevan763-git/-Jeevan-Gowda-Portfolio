@@ -344,10 +344,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl my-auto rounded-2xl bg-[#0C0D12] border border-[#8B5CF6]/35 shadow-[0_30px_100px_rgba(0,0,0,0.88)] overflow-hidden max-h-[90vh] flex flex-col"
+        className="relative w-full max-w-4xl my-auto rounded-2xl bg-[#090D18] border border-[#8B5CF6]/40 shadow-[0_30px_100px_rgba(0,0,0,0.88)] overflow-hidden max-h-[90vh] flex flex-col"
       >
         {/* Top Bar */}
-        <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-white/10 bg-[#090A0F] shrink-0">
+        <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-white/10 bg-[#060912] shrink-0">
           <div className="flex items-center gap-3 text-xs text-zinc-400">
             <span className="font-mono-tabular text-[#00E5FF] font-semibold">
               {project.number} — Project
@@ -386,7 +386,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
 
           {/* Screenshot Banner */}
-          <div className="relative aspect-video rounded-xl overflow-hidden border border-white/10 bg-[#08090D]">
+          <div className="relative aspect-video rounded-xl overflow-hidden border border-white/10 bg-[#05070E]">
             {!imgError ? (
               <img
                 src={project.image}
@@ -406,13 +406,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           {/* Objective & Description */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-5 rounded-xl bg-[#08090D] border border-white/8">
+            <div className="p-5 rounded-xl bg-[#050812] border border-white/8">
               <h4 className="font-display text-sm font-semibold text-white mb-2">
                 Project Overview
               </h4>
               <p className="text-sm text-zinc-300 leading-relaxed">{project.description}</p>
             </div>
-            <div className="p-5 rounded-xl bg-[#08090D] border border-white/8">
+            <div className="p-5 rounded-xl bg-[#050812] border border-white/8">
               <h4 className="font-display text-sm font-semibold text-white mb-2">
                 Objective &amp; Problem Solved
               </h4>
@@ -420,16 +420,17 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
           </div>
 
-          {/* Team Contribution Callout (Specifically for REVA Verse) */}
-          {project.isTeamProject && project.contributions && (
-            <div className="p-5 rounded-xl bg-[#60A5FA]/[0.06] border border-[#60A5FA]/28">
-              <div className="flex items-center gap-2.5 mb-3">
-                <Users className="w-4 h-4 text-[#60A5FA]" aria-hidden="true" />
-                <h4 className="font-display text-sm font-semibold text-white">
-                  {project.teamRole || 'My Contributions in This Team Project'}
-                </h4>
-              </div>
-              <ul className="space-y-2">
+          {/* Contribution Callout */}
+          <div className="p-5 rounded-xl bg-[#60A5FA]/[0.06] border border-[#60A5FA]/28">
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <Users className="w-4 h-4 text-[#60A5FA]" aria-hidden="true" />
+              <h4 className="font-display text-sm font-semibold text-white">
+                {project.teamRole || 'My Role & Contribution'}
+              </h4>
+            </div>
+            <p className="text-sm text-zinc-200 leading-relaxed">{project.contribution}</p>
+            {project.isTeamProject && project.contributions && (
+              <ul className="mt-3 pt-3 border-t border-white/10 space-y-2">
                 {project.contributions.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-200">
                     <CheckCircle2
@@ -440,8 +441,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   </li>
                 ))}
               </ul>
-            </div>
-          )}
+            )}
+          </div>
 
           {/* Key Features */}
           <div>

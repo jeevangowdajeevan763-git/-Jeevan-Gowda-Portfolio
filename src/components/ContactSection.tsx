@@ -101,10 +101,10 @@ export function ContactSection() {
           >
             <div className="space-y-4">
               {/* Email Card */}
-              <div className="rounded-2xl bg-[#0C0D12] border border-white/10 hover:border-[#8B5CF6]/55 p-5 transition-colors">
+              <div className="rounded-2xl bg-gradient-to-br from-[#0A0E1B] to-[#070912] border border-white/10 hover:border-[#8B5CF6]/55 p-5 transition-colors">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-lg bg-[#08090D] border border-white/10 flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-lg bg-[#050812] border border-white/10 flex items-center justify-center shrink-0">
                       <Mail className="w-4 h-4 text-[#8B5CF6]" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
@@ -133,10 +133,10 @@ export function ContactSection() {
               </div>
 
               {/* Phone Card */}
-              <div className="rounded-2xl bg-[#0C0D12] border border-white/10 hover:border-[#00E5FF]/55 p-5 transition-colors">
+              <div className="rounded-2xl bg-gradient-to-br from-[#0A0E1B] to-[#070912] border border-white/10 hover:border-[#00E5FF]/55 p-5 transition-colors">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-lg bg-[#08090D] border border-white/10 flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-lg bg-[#050812] border border-white/10 flex items-center justify-center shrink-0">
                       <Phone className="w-4 h-4 text-[#00E5FF]" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
@@ -185,7 +185,7 @@ export function ContactSection() {
                 href={PROFILE.contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between px-5 py-3.5 rounded-xl bg-[#0C0D12] border border-white/12 hover:border-[#60A5FA]/55 text-zinc-100 text-sm font-medium transition-colors"
+                className="group flex items-center justify-between px-5 py-3.5 rounded-xl bg-[#0A0E1B] border border-white/12 hover:border-[#60A5FA]/55 text-zinc-100 text-sm font-medium transition-colors"
               >
                 <span className="inline-flex items-center gap-2.5">
                   <Linkedin className="w-4 h-4 text-[#60A5FA]" aria-hidden="true" />
@@ -198,7 +198,7 @@ export function ContactSection() {
                 href={PROFILE.contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between px-5 py-3.5 rounded-xl bg-[#0C0D12] border border-white/12 hover:border-[#8B5CF6]/55 text-zinc-100 text-sm font-medium transition-colors"
+                className="group flex items-center justify-between px-5 py-3.5 rounded-xl bg-[#0A0E1B] border border-white/12 hover:border-[#8B5CF6]/55 text-zinc-100 text-sm font-medium transition-colors"
               >
                 <span className="inline-flex items-center gap-2.5">
                   <Github className="w-4 h-4 text-zinc-200" aria-hidden="true" />
@@ -215,7 +215,7 @@ export function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 rounded-2xl bg-[#0C0D12] border border-white/10 p-6 sm:p-8 flex flex-col justify-between"
+            className="lg:col-span-7 rounded-2xl bg-gradient-to-br from-[#0A0E1C] to-[#070912] border border-white/10 p-6 sm:p-8 flex flex-col justify-between"
           >
             {submitted ? (
               <div className="my-auto py-8 text-center space-y-4">

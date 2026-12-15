@@ -11,6 +11,7 @@ export interface ProjectItem {
   category: 'AI & Accessibility' | 'Computer Vision & Mobile' | 'Campus Systems' | 'AgriTech' | 'Web Application';
   isTeamProject?: boolean;
   teamRole?: string;
+  contribution: string;
   contributions?: string[];
   features: string[];
   githubUrl: string;
@@ -20,7 +21,7 @@ export interface ProjectItem {
 
 export interface SkillItem {
   name: string;
-  category: 'Programming' | 'Web' | 'Database & Tools' | 'Additional Interests';
+  category: 'Programming Languages' | 'Web' | 'Database & Tools' | 'Additional Interests';
   iconKey:
     | 'c'
     | 'python'
@@ -36,6 +37,8 @@ export interface SkillItem {
     | 'data'
     | 'software';
   subtitle: string;
+  detailTitle: string;
+  details: string;
 }
 
 export interface EducationItem {
@@ -72,18 +75,19 @@ export const PROFILE = {
   heroGreeting: "Hello, I'm",
   heroRoles: [
     'Computer Science Engineering Student',
-    'Artificial Intelligence & Machine Learning Enthusiast',
-    'Aspiring Software Developer',
+    'AI & ML Enthusiast',
+    'Developer',
   ],
   heroDescription:
-    'I build technology-driven solutions that combine software development, artificial intelligence, and real-world problem solving.',
+    'I engineer intelligent, human-centered software combining Artificial Intelligence, Machine Learning, and full-stack development to solve real-world problems.',
   aboutHeading: 'Behind the Code',
   aboutParagraphs: [
-    "I'm Jeevan Gowda, a Computer Science and Engineering student specializing in Artificial Intelligence and Machine Learning.",
-    "I'm passionate about software development, artificial intelligence, problem-solving, and building practical applications.",
-    'I enjoy exploring new technologies and transforming ideas into meaningful digital experiences.',
+    "I'm Jeevan Gowda, a Computer Science and Engineering undergraduate at REVA University specializing in Artificial Intelligence and Machine Learning.",
+    'With a strong foundation across C programming, Python, Java, and JavaScript, along with web and mobile tools like HTML, CSS, MySQL, Firebase, and Flutter, I enjoy turning complex problems into clear, dependable software.',
+    'From assistive AI platforms like SafeDose AI and Sign Speak to collaborative campus routing in REVA Verse, my focus is building practical digital experiences that create real everyday impact.',
   ],
   tickerItems: [
+    'C',
     'PYTHON',
     'JAVA',
     'JAVASCRIPT',
@@ -105,6 +109,15 @@ export const PROFILE = {
 
 export const UNIVERSE_TECHS: UniverseTechItem[] = [
   {
+    id: 'c',
+    name: 'C',
+    category: 'Programming Languages',
+    color: '#60A5FA',
+    summary:
+      'Fundamental programming language knowledge covering variables, data types, operators, conditionals, loops, functions, and basic problem-solving.',
+    relatedProjects: ['Foundational Programming & Logic'],
+  },
+  {
     id: 'python',
     name: 'Python',
     category: 'Programming & Data Science',
@@ -115,7 +128,7 @@ export const UNIVERSE_TECHS: UniverseTechItem[] = [
   {
     id: 'java',
     name: 'Java',
-    category: 'Programming',
+    category: 'Programming Languages',
     color: '#60A5FA',
     summary: 'Object-oriented engineering, problem solving, and structured algorithms.',
     relatedProjects: ['Coursework & Core Engineering'],
@@ -222,81 +235,120 @@ export const ABOUT_METRICS = [
 export const SKILLS: SkillItem[] = [
   {
     name: 'C',
-    category: 'Programming',
+    category: 'Programming Languages',
     iconKey: 'c',
-    subtitle: 'Foundational systems & memory logic',
+    subtitle: 'Variables, loops, functions & problem-solving',
+    detailTitle: 'C Programming',
+    details:
+      'Fundamental programming language knowledge, including variables, data types, operators, conditional statements, loops, functions and basic problem-solving.',
   },
   {
     name: 'Python',
-    category: 'Programming',
+    category: 'Programming Languages',
     iconKey: 'python',
     subtitle: 'AI, ML, scripting & data structures',
+    detailTitle: 'Python Programming',
+    details:
+      'Core programming language used across AI and machine learning workflows, IBM Data Science and Data Analysis coursework, and Data Structures & Algorithms in Python.',
   },
   {
     name: 'Java',
-    category: 'Programming',
+    category: 'Programming Languages',
     iconKey: 'java',
     subtitle: 'Object-oriented architecture & algorithms',
+    detailTitle: 'Java Programming',
+    details:
+      'Object-oriented programming foundations including classes, encapsulation, inheritance, control structures, and structured engineering problem-solving.',
   },
   {
     name: 'JavaScript',
-    category: 'Programming',
+    category: 'Programming Languages',
     iconKey: 'javascript',
     subtitle: 'Interactive web applications & logic',
+    detailTitle: 'JavaScript',
+    details:
+      'Client-side programming for interactive web applications, DOM manipulation, campus navigation map interactions, and responsive booking interfaces.',
   },
   {
     name: 'HTML',
     category: 'Web',
     iconKey: 'html',
     subtitle: 'Semantic accessible document structure',
+    detailTitle: 'HTML5',
+    details:
+      'Semantic markup, clean document hierarchy, accessible form controls, and structured page layouts for modern web projects.',
   },
   {
     name: 'CSS',
     category: 'Web',
     iconKey: 'css',
     subtitle: 'Responsive layouts & modern styling',
+    detailTitle: 'CSS3',
+    details:
+      'Responsive grid and flexbox layouts, dark-mode surface design, transitions, and adaptable cross-device styling.',
   },
   {
     name: 'MySQL',
     category: 'Database & Tools',
     iconKey: 'mysql',
     subtitle: 'Relational schemas & structured queries',
+    detailTitle: 'MySQL',
+    details:
+      'Relational database modeling, table relationships, structured SQL queries, and persistent data management.',
   },
   {
     name: 'Firebase',
     category: 'Database & Tools',
     iconKey: 'firebase',
     subtitle: 'Cloud backend, auth & realtime sync',
+    detailTitle: 'Firebase',
+    details:
+      'Cloud authentication, realtime data synchronization, and backend integration supporting cross-platform mobile applications like Sign Speak.',
   },
   {
     name: 'GitHub',
     category: 'Database & Tools',
     iconKey: 'github',
     subtitle: 'Version control & team collaboration',
+    detailTitle: 'GitHub',
+    details:
+      'Source control, branching workflows, and collaborative software development across academic and personal builds.',
   },
   {
     name: 'Artificial Intelligence',
     category: 'Additional Interests',
     iconKey: 'ai',
     subtitle: 'Intelligent assistive workflows',
+    detailTitle: 'Artificial Intelligence',
+    details:
+      'Designing practical AI-assisted applications combining OCR, NLP, and voice accessibility for real-world human needs.',
   },
   {
     name: 'Machine Learning',
     category: 'Additional Interests',
     iconKey: 'ml',
     subtitle: 'Pattern recognition & edge inference',
+    detailTitle: 'Machine Learning',
+    details:
+      'Applying lightweight on-device models such as TensorFlow Lite and MediaPipe for real-time gesture recognition.',
   },
   {
     name: 'Data Analysis',
     category: 'Additional Interests',
     iconKey: 'data',
     subtitle: 'Python-driven exploratory insights',
+    detailTitle: 'Data Analysis',
+    details:
+      'Exploratory data cleaning, statistical summaries, and analytical workflows reinforced through IBM Python Data Science certifications.',
   },
   {
     name: 'Software Development',
     category: 'Additional Interests',
     iconKey: 'software',
     subtitle: 'End-to-end problem solving',
+    detailTitle: 'Software Development',
+    details:
+      'Turning ideas into dependable software through structured data design, modular architecture, and user-focused interfaces.',
   },
 ];
 
@@ -314,6 +366,8 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'SafeDose AI prescription OCR extraction and multilingual voice guidance interface',
     technologies: ['OCR', 'NLP', 'Voice Assistance', 'Python', 'Web Interface'],
     category: 'AI & Accessibility',
+    contribution:
+      'Designed and built the OCR prescription text extraction flow, structured NLP dosage parsing logic, and accessible voice guidance interface.',
     features: [
       'Extracts medicine names, dosage, and instructions from prescription labels via OCR.',
       'Structures medical text with NLP into plain, easy-to-follow daily schedules.',
@@ -336,6 +390,8 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'Sign Speak mobile app showing hand landmark skeleton tracking and live speech output',
     technologies: ['Flutter', 'Dart', 'Firebase', 'TensorFlow Lite', 'MediaPipe'],
     category: 'Computer Vision & Mobile',
+    contribution:
+      'Developed the Flutter cross-platform interface, integrated MediaPipe hand landmark tracking with TensorFlow Lite inference, and wired Firebase + speech output.',
     features: [
       'On-device hand landmark detection powered by MediaPipe.',
       'Lightweight gesture classification using TensorFlow Lite for responsive mobile inference.',
@@ -360,6 +416,8 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Campus Systems',
     isTeamProject: true,
     teamRole: 'Team Project — Campus Network Data, Data Structures & Map Components',
+    contribution:
+      'Worked on campus network graph data, structured data models/types, Haversine distance calculation utilities, and campus map-related UI components within the team.',
     contributions: [
       'Structured campus network graph data representing campus nodes, pathways, and building connections.',
       'Defined clean data structures and TypeScript/data types for locations, edges, and route entities.',
@@ -388,6 +446,8 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'Farmer Connect agricultural guidance and regional support dashboard mockup',
     technologies: ['Web Platform', 'HTML', 'CSS', 'JavaScript', 'Information Architecture'],
     category: 'AgriTech',
+    contribution:
+      'Designed the information architecture, crop reference card layouts, and accessible web interface prototype.',
     features: [
       'Organized crop guidance and seasonal agricultural reference cards.',
       'Accessible layout designed for quick scanning of farming resources.',
@@ -409,6 +469,8 @@ export const PROJECTS: ProjectItem[] = [
     imageAlt: 'PKL Ticket Booking web application displaying stadium seat tiers and match pass',
     technologies: ['HTML', 'CSS', 'JavaScript', 'Responsive UI'],
     category: 'Web Application',
+    contribution:
+      'Built the responsive fixture browser, interactive stadium seating tier selection, and match pass confirmation summary using HTML, CSS, and JavaScript.',
     features: [
       'Interactive match selection and stadium tier seat browsing.',
       'Responsive ticket booking workflow from pass selection to confirmation summary.',

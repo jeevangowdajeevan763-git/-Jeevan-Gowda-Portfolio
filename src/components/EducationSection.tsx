@@ -34,11 +34,11 @@ export function EducationSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="rounded-2xl bg-[#0C0D12] border border-white/10 hover:border-[#8B5CF6]/55 p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200"
+                className="rounded-2xl bg-gradient-to-br from-[#0A0E1B] to-[#070912] border border-white/10 hover:border-[#8B5CF6]/55 p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
-                    <div className="w-11 h-11 rounded-xl bg-[#08090D] border border-white/10 flex items-center justify-center shrink-0">
+                    <div className="w-11 h-11 rounded-xl bg-[#050812] border border-white/10 flex items-center justify-center shrink-0">
                       {idx === 0 ? (
                         <GraduationCap className="w-5 h-5 text-[#8B5CF6]" aria-hidden="true" />
                       ) : (
@@ -60,7 +60,7 @@ export function EducationSection() {
                 {/* Tabular Academic Performance Strip */}
                 <div className="mt-6 pt-5 border-t border-white/8 grid grid-cols-2 gap-4">
                   {item.highlights.map((h) => (
-                    <div key={h.label} className="p-3.5 rounded-xl bg-[#08090D] border border-white/8">
+                    <div key={h.label} className="p-3.5 rounded-xl bg-[#050812] border border-white/8">
                       <p className="text-xs text-zinc-400">{h.label}</p>
                       <p className="mt-1 font-mono-tabular text-2xl font-bold text-white">
                         {h.value}
@@ -99,11 +99,11 @@ export function EducationSection() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -4 }}
-                className="group rounded-2xl bg-[#0C0D12] border border-white/10 hover:border-[#00E5FF]/50 p-6 flex flex-col justify-between transition-colors duration-200 hover:shadow-[0_16px_40px_rgba(0,229,255,0.1)]"
+                className="group rounded-2xl bg-gradient-to-br from-[#0A0E1B] to-[#070912] border border-white/10 hover:border-[#00E5FF]/50 p-6 flex flex-col justify-between transition-colors duration-200 hover:shadow-[0_16px_40px_rgba(0,229,255,0.1)]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-lg bg-[#08090D] border border-white/10 group-hover:border-[#00E5FF]/45 flex items-center justify-center transition-colors">
+                    <div className="w-10 h-10 rounded-lg bg-[#050812] border border-white/10 group-hover:border-[#00E5FF]/45 flex items-center justify-center transition-colors">
                       <Award className="w-5 h-5 text-[#00E5FF]" aria-hidden="true" />
                     </div>
                     <span className="font-mono text-xs font-semibold text-[#60A5FA]">

@@ -25,6 +25,7 @@ const QUICK_COMMANDS = [
   'help',
   'about',
   'skills',
+  'c',
   'projects',
   'education',
   'certificates',
@@ -145,7 +146,8 @@ export function DeveloperTerminal({ onSelectProject }: DeveloperTerminalProps) {
             'Available commands:',
             '  help         — List supported commands',
             '  about        — Background, tagline & academic snapshot',
-            '  skills       — Programming, Web, Database & Tools, AI/ML',
+            '  skills       — Programming Languages, Web, Database & Tools, AI/ML',
+            '  c            — Details on C Programming',
             '  projects     — Overview of all 5 featured builds',
             '  education    — REVA University & STG Pre University College',
             '  certificates — IBM & Udemy verified credentials',
@@ -172,7 +174,7 @@ export function DeveloperTerminal({ onSelectProject }: DeveloperTerminalProps) {
 
       case 'skills': {
         const groups = [
-          'Programming',
+          'Programming Languages',
           'Web',
           'Database & Tools',
           'Additional Interests',
@@ -189,6 +191,13 @@ export function DeveloperTerminal({ onSelectProject }: DeveloperTerminalProps) {
         });
         break;
       }
+
+      case 'c':
+        output.push({
+          type: 'output',
+          text: "C Programming — One of Jeevan's programming languages.",
+        });
+        break;
 
       case 'education':
         output.push({
@@ -357,10 +366,10 @@ export function DeveloperTerminal({ onSelectProject }: DeveloperTerminalProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-2xl bg-[#090A0F] border border-white/12 shadow-[0_24px_80px_rgba(0,0,0,0.75)] overflow-hidden"
+          className="rounded-2xl bg-[#070A14] border border-white/12 shadow-[0_24px_80px_rgba(0,0,0,0.75)] overflow-hidden"
         >
           {/* Console Header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10 bg-[#0C0D14]">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10 bg-[#0A0E1B]">
             <div className="flex items-center gap-2.5 text-xs font-mono text-zinc-300">
               <Terminal className="w-4 h-4 text-[#00E5FF]" aria-hidden="true" />
               <span>jeevan@portfolio: ~</span>
@@ -418,13 +427,13 @@ export function DeveloperTerminal({ onSelectProject }: DeveloperTerminalProps) {
           </div>
 
           {/* Quick Command Buttons */}
-          <div className="px-5 py-3 border-b border-white/8 bg-[#07080C] flex flex-wrap items-center gap-1.5">
+          <div className="px-5 py-3 border-b border-white/8 bg-[#050811] flex flex-wrap items-center gap-1.5">
             {QUICK_COMMANDS.map((cmd) => (
               <button
                 key={cmd}
                 type="button"
                 onClick={() => runCommand(cmd)}
-                className="px-2.5 py-1 rounded-md bg-[#11131C] hover:bg-[#191C2B] border border-white/10 hover:border-[#00E5FF]/50 font-mono text-xs text-zinc-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
+                className="px-2.5 py-1 rounded-md bg-[#0E1324] hover:bg-[#171E36] border border-white/10 hover:border-[#00E5FF]/50 font-mono text-xs text-zinc-300 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {cmd}
               </button>
@@ -434,7 +443,7 @@ export function DeveloperTerminal({ onSelectProject }: DeveloperTerminalProps) {
           {/* Output Area */}
           <div
             ref={outputRef}
-            className="p-5 sm:p-6 h-[310px] overflow-y-auto font-mono text-xs sm:text-sm space-y-3 bg-[#06070B]"
+            className="p-5 sm:p-6 h-[310px] overflow-y-auto font-mono text-xs sm:text-sm space-y-3 bg-[#04060D]"
             aria-live="polite"
           >
             {lines.map((line) => {

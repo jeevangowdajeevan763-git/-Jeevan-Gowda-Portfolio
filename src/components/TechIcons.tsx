@@ -14,14 +14,20 @@ export function SkillIcon({
           <path
             d="M16 3L27.5 9.6V22.4L16 29L4.5 22.4V9.6L16 3Z"
             fill="#1D4ED8"
-            fillOpacity="0.2"
+            fillOpacity="0.28"
             stroke="#60A5FA"
-            strokeWidth="1.6"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
           />
           <path
-            d="M20.2 12.2C19.2 10.9 17.7 10.2 16 10.2C12.8 10.2 10.4 12.7 10.4 16C10.4 19.3 12.8 21.8 16 21.8C17.8 21.8 19.3 21 20.3 19.7"
-            stroke="#93C5FD"
-            strokeWidth="2.6"
+            d="M16 16L27.5 9.6V22.4L16 29V16Z"
+            fill="#00599C"
+            fillOpacity="0.32"
+          />
+          <path
+            d="M20.4 12.1C19.3 10.8 17.8 10.1 16 10.1C12.7 10.1 10.2 12.7 10.2 16C10.2 19.3 12.7 21.9 16 21.9C17.8 21.9 19.3 21.1 20.4 19.8"
+            stroke="#E0F2FE"
+            strokeWidth="2.8"
             strokeLinecap="round"
           />
         </svg>

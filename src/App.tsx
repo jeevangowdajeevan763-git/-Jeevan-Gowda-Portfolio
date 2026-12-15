@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { MotionConfig } from 'motion/react';
+import { motion, MotionConfig, useScroll, useSpring } from 'motion/react';
 import type { ProjectItem } from './data/portfolioData';
 import { CinematicIntro } from './components/CinematicIntro';
 import { ParticleFieldCanvas } from './components/ParticleFieldCanvas';
@@ -27,6 +27,13 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
 
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
   useEffect(() => {
     if (showIntro) {
       document.body.style.overflow = 'hidden';
@@ -50,7 +57,14 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#050507] text-[#F4F5F8] selection:bg-[#8B5CF6]/35 selection:text-white">
+      <div className="relative min-h-screen bg-[#04050A] text-[#F4F5F8] selection:bg-[#8B5CF6]/35 selection:text-white">
+        {/* Scroll Progress Beam */}
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: smoothProgress, transformOrigin: 'left' }}
+          className="fixed top-0 left-0 right-0 h-[2px] z-50 bg-gradient-to-r from-[#8B5CF6] via-[#00E5FF] to-[#60A5FA] shadow-[0_0_12px_rgba(0,229,255,0.75)] pointer-events-none"
+        />
+
         <CustomCursor />
 
         <ParticleFieldCanvas />

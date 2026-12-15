@@ -8,7 +8,7 @@ interface FooterProps {
 
 export function Footer({ onReplayIntro }: FooterProps) {
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-[#050507] py-10 px-4 sm:px-6 pb-20 sm:pb-12">
+    <footer className="relative z-10 border-t border-white/10 bg-[#04050A] py-10 px-4 sm:px-6 pb-20 sm:pb-12">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
         <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
           <span className="font-display font-semibold text-white">{PROFILE.name}</span>

@@ -77,13 +77,22 @@ export function AskJeevanAssistant({ onSelectProject }: AskJeevanAssistantProps)
       };
     }
 
+    if (/\bc\b/.test(q) || q.includes('c programming') || q.includes('c language')) {
+      const cSkill = SKILLS.find((s) => s.iconKey === 'c');
+      return {
+        text: `C Programming — One of Jeevan's programming languages. ${cSkill?.details || ''}`,
+        actionLabel: 'View Programming Languages',
+        actionHandler: () => scrollToSection('skills'),
+      };
+    }
+
     if (
       q.includes('technolog') ||
       q.includes('skill') ||
       q.includes('stack') ||
       q.includes('language')
     ) {
-      const prog = SKILLS.filter((s) => s.category === 'Programming')
+      const prog = SKILLS.filter((s) => s.category === 'Programming Languages')
         .map((s) => s.name)
         .join(', ');
       const web = SKILLS.filter((s) => s.category === 'Web')
@@ -96,7 +105,7 @@ export function AskJeevanAssistant({ onSelectProject }: AskJeevanAssistantProps)
         .map((s) => s.name)
         .join(', ');
       return {
-        text: `Core stack — Programming: ${prog}. Web: ${web}. Database & Tools: ${tools}. Focus areas: ${focus} (plus Flutter, Dart, MediaPipe, and TensorFlow Lite in mobile projects).`,
+        text: `Core stack — Programming Languages: ${prog}. Web: ${web}. Database & Tools: ${tools}. Focus areas: ${focus} (plus Flutter, Dart, MediaPipe, and TensorFlow Lite in mobile projects).`,
         actionLabel: 'Explore Skill Galaxy',
         actionHandler: () => scrollToSection('skills'),
       };

@@ -51,8 +51,8 @@ export function Navbar({ onOpenResume }: NavbarProps) {
       <div
         className={`max-w-6xl mx-auto rounded-xl border transition-all duration-200 pointer-events-auto ${
           scrolled
-            ? 'bg-[#090A0F]/94 border-[#8B5CF6]/25 shadow-[0_12px_36px_rgba(0,0,0,0.72),0_0_24px_rgba(139,92,246,0.1)]'
-            : 'bg-[#090A0F]/80 border-white/10'
+            ? 'bg-[#060914]/94 border-[#8B5CF6]/30 shadow-[0_12px_36px_rgba(0,0,0,0.72),0_0_24px_rgba(139,92,246,0.12)]'
+            : 'bg-[#060914]/82 border-white/10'
         }`}
       >
         <div className="flex items-center justify-between gap-8 px-4 sm:px-6 py-3">

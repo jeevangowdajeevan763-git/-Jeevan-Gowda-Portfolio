@@ -8,9 +8,10 @@
 
 :root {
   color-scheme: dark;
-  --bg-canvas: #050507;
-  --bg-surface: #0c0d12;
-  --bg-elevated: #12141c;
+  --bg-canvas: #04050a;
+  --bg-navy: #080d1f;
+  --bg-surface: #0a0d18;
+  --bg-elevated: #111629;
   --accent-violet: #8b5cf6;
   --accent-cyan: #00e5ff;
   --accent-ice: #60a5fa;
@@ -18,7 +19,7 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #050507;
+  background-color: #04050a;
   color: #f4f5f8;
   font-family: var(--font-sans);
 }
@@ -30,7 +31,10 @@ html {
 }
 
 body {
-  background-color: #050507;
+  background-color: #04050a;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(15, 23, 54, 0.48), transparent 70%),
+    radial-gradient(ellipse 70% 45% at 85% 35%, rgba(88, 28, 135, 0.12), transparent 65%);
   color: #f4f5f8;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;

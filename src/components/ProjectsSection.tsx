@@ -78,7 +78,7 @@ function CinematicProjectShowcase({
           : 'bg-white/12 hover:shadow-[0_22px_65px_rgba(139,92,246,0.14)]'
       }`}
     >
-      <div className="relative z-10 rounded-[15px] bg-[#0B0C11] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div className="relative z-10 rounded-[15px] bg-gradient-to-br from-[#0A0E1C] via-[#070912] to-[#06070E] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
         {/* Interactive Specular Glare */}
         <div
           aria-hidden="true"
@@ -89,9 +89,12 @@ function CinematicProjectShowcase({
           }}
         />
 
-        {/* Large Cinematic Visual Showcase */}
-        <div
-          className={`relative overflow-hidden bg-[#07080C] aspect-video lg:aspect-auto lg:min-h-[380px] lg:col-span-6 ${
+        {/* Large Clickable Cinematic Visual Showcase */}
+        <button
+          type="button"
+          onClick={() => onSelect(project)}
+          aria-label={`Open interactive details for ${project.title}`}
+          className={`group/media relative overflow-hidden bg-[#05070E] aspect-video lg:aspect-auto lg:min-h-[390px] lg:col-span-6 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF] ${
             mediaRight ? 'lg:order-2' : 'lg:order-1'
           }`}
         >
@@ -103,7 +106,7 @@ function CinematicProjectShowcase({
               referrerPolicy="no-referrer"
               loading="lazy"
               decoding="async"
-              className="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+              className="w-full h-full object-cover transition-transform duration-700 group-hover/media:scale-[1.04]"
             />
           ) : (
             <div className="w-full h-full min-h-[260px] flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#141724] to-[#08090D]">
@@ -113,12 +116,18 @@ function CinematicProjectShowcase({
           )}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0C11] via-transparent to-transparent opacity-75"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070912] via-transparent to-transparent opacity-80"
           />
-          <div className="absolute bottom-4 left-5 z-10 font-mono-tabular text-xs font-semibold tracking-[0.18em] text-[#00E5FF]/90">
-            {project.number} — {project.title.toUpperCase()}
+          <div className="absolute bottom-4 left-5 right-5 z-10 flex items-center justify-between gap-3">
+            <span className="font-mono-tabular text-xs font-semibold tracking-[0.18em] text-[#00E5FF]/95">
+              {project.number} — {project.title.toUpperCase()}
+            </span>
+            <span className="text-[11px] font-medium text-zinc-200 opacity-0 group-hover/media:opacity-100 transition-opacity inline-flex items-center gap-1">
+              <span>Inspect</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#00E5FF]" aria-hidden="true" />
+            </span>
           </div>
-        </div>
+        </button>
 
         {/* Immersive Presentation Content */}
         <div
@@ -166,24 +175,25 @@ function CinematicProjectShowcase({
               {project.purpose}
             </p>
 
-            {/* REVA Verse Specific Technical Highlights & Attribution */}
+            {/* REVA Verse Specific Technical Highlights */}
             {isRevaShowcase && (
-              <div className="mt-5 space-y-3">
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs text-zinc-200">
-                  {REVA_HIGHLIGHTS.map((item) => (
-                    <div
-                      key={item}
-                      className="px-3 py-2 rounded-lg bg-[#08090D] border border-white/8 truncate"
-                    >
-                      {item}
-                    </div>
-                  ))}
-                </div>
-                <p className="text-xs text-[#60A5FA] leading-relaxed">
-                  <span className="font-semibold text-sky-200">My Contribution:</span> Worked on campus network data, structured data models/types, Haversine distance calculation utilities, and campus map-related components within the team.
-                </p>
+              <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs text-zinc-200">
+                {REVA_HIGHLIGHTS.map((item) => (
+                  <div
+                    key={item}
+                    className="px-3 py-2 rounded-lg bg-[#050812] border border-white/8 truncate"
+                  >
+                    {item}
+                  </div>
+                ))}
               </div>
             )}
+
+            {/* Actual Contribution Line */}
+            <p className="mt-4 text-xs sm:text-sm text-[#93C5FD] leading-relaxed">
+              <span className="font-semibold text-white">Contribution:</span>{' '}
+              {project.contribution}
+            </p>
 
             {/* Unboxed Tech Stack */}
             <div className="mt-5 pt-4 border-t border-white/8 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-zinc-400">
@@ -206,7 +216,7 @@ function CinematicProjectShowcase({
               <button
                 type="button"
                 onClick={() => onSelect(project)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#8B5CF6] to-[#00E5FF] text-slate-950 text-xs font-semibold hover:brightness-110 transition-all whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#8B5CF6] to-[#00E5FF] text-slate-950 text-xs font-semibold hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Explore Project</span>
@@ -218,7 +228,7 @@ function CinematicProjectShowcase({
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/15 bg-[#08090D] hover:border-[#00E5FF]/50 text-zinc-200 hover:text-white text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/15 bg-[#060914] hover:border-[#00E5FF]/50 text-zinc-200 hover:text-white text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
               >
                 <Github className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>GitHub</span>
